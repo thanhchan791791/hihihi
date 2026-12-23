@@ -7,7 +7,7 @@
     <!-- iOS Web App & App Icon Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Love Diary">
     
     <!-- Apple Touch Icons (imgapp.jpg - thêm ?v=2 để xóa cache icon cũ trên iOS) -->
@@ -89,6 +89,22 @@
             }
         }
 
+        /* Nâu gỗ ấm Giáng Sinh (walnut + cedar + warm brass) */
+        .theme-christmas-wood {
+            background:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(24, 11, 6, 0.34) 0px,
+                    rgba(24, 11, 6, 0.34) 3px,
+                    rgba(116, 62, 34, 0.12) 3px,
+                    rgba(116, 62, 34, 0.12) 15px,
+                    transparent 15px,
+                    transparent 28px
+                ),
+                radial-gradient(circle at 50% 0%, rgba(235, 168, 92, 0.25), transparent 58%),
+                linear-gradient(165deg, #24120a 0%, #4b2716 48%, #1d0e08 100%);
+        }
+
         .theme-pink-cloud {
             background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
         }
@@ -117,6 +133,85 @@
             border: 1.5px solid rgba(255, 255, 255, 0.9);
         }
 
+        /* Ép bảng màu nâu gỗ ấm Giáng Sinh có độ tương phản rõ ràng */
+        body.theme-christmas-wood .dream-card {
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 214, 165, 0.035) 0px,
+                    rgba(255, 214, 165, 0.035) 1px,
+                    transparent 1px,
+                    transparent 8px
+                ),
+                linear-gradient(165deg, #4a2617 0%, #341a0f 55%, #26120a 100%) !important;
+            border: 2px solid #b97a45 !important;
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(255, 224, 178, 0.28) !important;
+        }
+
+        body.theme-christmas-wood .dream-card-inner {
+            background: linear-gradient(155deg, #623520 0%, #442213 100%) !important;
+            border: 1.5px solid rgba(224, 169, 109, 0.45) !important;
+            color: #fff3e0 !important;
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.28),
+                inset 0 1px 0 rgba(255, 228, 190, 0.16) !important;
+        }
+
+        body.theme-christmas-wood .hero-days-card {
+            background:
+                radial-gradient(circle at 50% -10%, rgba(245, 185, 92, 0.26), transparent 62%),
+                linear-gradient(160deg, #733e24 0%, #4b2514 60%, #391b0e 100%) !important;
+            border: 2px solid #e0a65b !important;
+            box-shadow:
+                0 16px 34px rgba(0, 0, 0, 0.38),
+                0 0 24px rgba(217, 119, 6, 0.22) !important;
+        }
+
+        .wood-garland {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 4px 10px 8px;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.45s ease;
+        }
+        body.theme-christmas-wood .wood-garland {
+            opacity: 1;
+            max-height: 44px;
+        }
+        .bulb {
+            width: 8px;
+            height: 11px;
+            border-radius: 9999px;
+            animation: bulbGlow 2s infinite alternate ease-in-out;
+        }
+        .bulb:nth-child(3n+1) { background: #f6c453; box-shadow: 0 0 10px #f6c453; }
+        .bulb:nth-child(3n+2) { background: #e05a47; box-shadow: 0 0 10px #e05a47; animation-delay: 0.4s; }
+        .bulb:nth-child(3n)   { background: #5da271; box-shadow: 0 0 10px #5da271; animation-delay: 0.8s; }
+
+        @keyframes bulbGlow {
+            0% { opacity: 0.45; transform: translateY(0) scale(0.92); }
+            100% { opacity: 1; transform: translateY(2px) scale(1.12); }
+        }
+
+        @keyframes daysFloatGlow {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                filter: drop-shadow(0 0 10px rgba(246, 196, 83, 0.35));
+            }
+            50% {
+                transform: translateY(-4px) scale(1.03);
+                filter: drop-shadow(0 0 20px rgba(246, 196, 83, 0.7));
+            }
+        }
+        .animate-days-hero {
+            animation: daysFloatGlow 2.8s ease-in-out infinite;
+        }
+
         .shimmer-border {
             position: relative;
         }
@@ -128,6 +223,9 @@
             background: linear-gradient(45deg, #FFB7C5, #E0C3FC, #FFF5BA, #B5EAD7);
             z-index: -1;
             animation: rotateGlow 4s linear infinite;
+        }
+        body.theme-christmas-wood .shimmer-border::before {
+            background: linear-gradient(45deg, #c9823c, #ffe3a3, #9e2a2b, #3a6b4c);
         }
 
         @keyframes rotateGlow {
@@ -157,6 +255,15 @@
         }
         .animate-heartbeat {
             animation: softPulse 1.6s infinite ease-in-out;
+        }
+
+        @keyframes headerHeartBob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.22); }
+        }
+        .animate-header-heart {
+            display: inline-block;
+            animation: headerHeartBob 1.2s ease-in-out infinite;
         }
 
         @keyframes sparkleFloat {
@@ -195,81 +302,138 @@
             background: repeating-linear-gradient(90deg, #d4b5b0, #d4b5b0 8px, transparent 8px, transparent 16px);
             z-index: 1;
         }
+        body.theme-christmas-wood .photo-rope::before {
+            background: repeating-linear-gradient(90deg, #e5b369, #e5b369 8px, transparent 8px, transparent 16px);
+        }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="theme-pink-cloud min-h-screen text-gray-800 transition-all duration-700 relative flex justify-center items-center p-0 sm:p-4" id="appBody">
+<body class="theme-christmas-wood min-h-screen text-amber-50 transition-all duration-700 relative flex justify-center items-center p-0 sm:p-4" id="appBody">
 
     <!-- Particle Container -->
     <div id="particlesContainer" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
 
     <!-- iOS Mobile Main Shell Frame -->
-    <div class="w-full max-w-md min-h-screen sm:min-h-[850px] sm:h-[92vh] sm:max-h-[920px] sm:rounded-[48px] sm:shadow-[0_25px_60px_-15px_rgba(255,182,193,0.5)] sm:border-[8px] sm:border-white/80 overflow-y-auto no-scrollbar relative flex flex-col justify-between z-10 dream-card backdrop-blur-2xl px-4 sm:px-5 ios-safe-padding" id="captureArea">
+    <div class="w-full max-w-md min-h-screen sm:min-h-[850px] sm:h-[92vh] sm:max-h-[920px] sm:rounded-[48px] sm:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.65)] sm:border-[8px] sm:border-[#b97a45]/80 overflow-y-auto no-scrollbar relative flex flex-col justify-between z-10 dream-card backdrop-blur-2xl px-4 sm:px-5 ios-safe-padding" id="captureArea">
         
+        <!-- Dây đèn Giáng Sinh tầng nâu gỗ -->
+        <div class="wood-garland" aria-hidden="true">
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span>
+        </div>
+
         <!-- Top Navigation Bar -->
         <header class="flex justify-between items-center z-20 py-2 px-1 mb-2">
             <div class="flex items-center space-x-2">
-                <div class="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center shadow-sm text-pink-500 animate-heartbeat">
+                <div class="w-8 h-8 rounded-full bg-[#3a1d11] border border-amber-300/50 flex items-center justify-center shadow-sm text-rose-400 animate-heartbeat">
                     <i class="fa-solid fa-heart text-sm"></i>
                 </div>
-                <span id="headerTitle" class="font-dreamy text-2xl text-pink-600 tracking-wide drop-shadow-sm">em pé iu ❤️</span>
+                <span id="headerTitle" class="font-dreamy text-2xl text-[#ffdfb0] tracking-wide drop-shadow flex items-center gap-1.5">
+                    <span>Thành</span>
+                    <span class="animate-header-heart text-rose-400">❤️</span>
+                    <span>Nhi</span>
+                </span>
             </div>
 
             <div class="flex items-center space-x-2">
-                <button onclick="openThemeModal()" class="w-10 h-10 rounded-2xl bg-white/80 shadow-md flex items-center justify-center text-pink-500 ios-btn hover:bg-white" title="Đổi giao diện">
+                <button onclick="openThemeModal()" class="w-10 h-10 rounded-2xl bg-[#351a0f] border border-amber-300/45 shadow-md flex items-center justify-center text-[#ffd99b] ios-btn hover:bg-[#492516]" title="Đổi giao diện">
                     <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
                 </button>
-                <button onclick="exportStoryCard()" class="w-10 h-10 rounded-2xl bg-white/80 shadow-md flex items-center justify-center text-pink-500 ios-btn hover:bg-white" title="Lưu ảnh kỷ niệm">
+                <button onclick="exportStoryCard()" class="w-10 h-10 rounded-2xl bg-[#351a0f] border border-amber-300/45 shadow-md flex items-center justify-center text-[#ffd99b] ios-btn hover:bg-[#492516]" title="Lưu ảnh kỷ niệm">
                     <i class="fa-solid fa-camera-retro text-sm"></i>
                 </button>
-                <button onclick="openSettingsModal()" class="w-10 h-10 rounded-2xl bg-white/80 shadow-md flex items-center justify-center text-pink-500 ios-btn hover:bg-white" title="Cài đặt">
+                <button onclick="openSettingsModal()" class="w-10 h-10 rounded-2xl bg-[#351a0f] border border-amber-300/45 shadow-md flex items-center justify-center text-[#ffd99b] ios-btn hover:bg-[#492516]" title="Cài đặt">
                     <i class="fa-solid fa-gear text-sm"></i>
                 </button>
             </div>
         </header>
 
-        <!-- Main Interactive Content Container -->
+        <!-- Main Interactive Content Container (Ưu tiên số ngày yêu nhau lên đầu) -->
         <main class="space-y-4 flex-1">
+
+            <!-- 0. HERO: Main Day Counter Card (Ưu tiên hiển thị đầu tiên + hiệu ứng động) -->
+            <section class="dream-card-inner hero-days-card rounded-3xl p-5 text-center shadow-sm relative overflow-hidden">
+                <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-[#ffd89c] uppercase tracking-widest mb-1">
+                    <i class="fa-solid fa-holly-berry text-rose-400 animate-sparkle"></i>
+                    <span>Been Together • Warm Cedar</span>
+                    <i class="fa-solid fa-snowflake text-amber-200 animate-sparkle"></i>
+                </div>
+
+                <div class="my-2 flex justify-center items-baseline space-x-1.5 animate-days-hero">
+                    <span id="totalDays" class="text-6xl sm:text-7xl font-extrabold text-[#ffefc8] tracking-tight font-cute">0</span>
+                    <span class="text-xl font-bold text-[#f6c453] font-cute">Ngày</span>
+                </div>
+
+                <div class="text-xs font-bold text-[#ffe9c7] bg-[#2e160d]/90 border border-amber-300/35 rounded-2xl py-1.5 px-4 inline-block mb-3 shadow-inner">
+                    <i class="fa-solid fa-calendar-heart mr-1.5 text-rose-400"></i>
+                    <span id="detailedDateStr">0 Năm 0 Tháng 0 Ngày</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 max-w-xs mx-auto">
+                    <div class="bg-[#2c150c]/90 p-2 rounded-2xl shadow-sm border border-amber-300/30">
+                        <span id="hours" class="block text-lg font-extrabold text-[#ffe7bd] font-cute">00</span>
+                        <span class="text-[9px] uppercase font-bold text-[#d4aa75]">Giờ</span>
+                    </div>
+                    <div class="bg-[#2c150c]/90 p-2 rounded-2xl shadow-sm border border-amber-300/30">
+                        <span id="minutes" class="block text-lg font-extrabold text-[#ffe7bd] font-cute">00</span>
+                        <span class="text-[9px] uppercase font-bold text-[#d4aa75]">Phút</span>
+                    </div>
+                    <div class="bg-[#2c150c]/90 p-2 rounded-2xl shadow-sm border border-amber-300/30">
+                        <span id="seconds" class="block text-lg font-extrabold text-[#ffe7bd] font-cute">00</span>
+                        <span class="text-[9px] uppercase font-bold text-[#d4aa75]">Giây</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-amber-300/25 flex justify-between items-center text-xs text-[#ebd2b0] font-semibold">
+                    <span class="flex items-center gap-1">
+                        <i class="fa-solid fa-gift text-[#f6c453]"></i> Ngày bắt đầu: <strong id="startDateDisplay" class="text-[#fff0d4]">01/01/2023</strong>
+                    </span>
+                    <button onclick="openSettingsModal()" class="text-[#f6c453] font-bold hover:underline flex items-center gap-0.5 ios-btn">
+                        Đổi <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </section>
 
             <!-- 1. Couple Profile Cards (Fixed Local Images: anh.jpg & em.jpg) -->
             <section class="dream-card-inner rounded-3xl p-4 shadow-sm relative overflow-hidden">
-                <div class="absolute -right-8 -top-8 w-28 h-28 bg-pink-300/30 rounded-full blur-2xl"></div>
-                <div class="absolute -left-8 -bottom-8 w-28 h-28 bg-purple-300/30 rounded-full blur-2xl"></div>
+                <div class="absolute -right-8 -top-8 w-28 h-28 bg-amber-400/15 rounded-full blur-2xl"></div>
+                <div class="absolute -left-8 -bottom-8 w-28 h-28 bg-red-600/15 rounded-full blur-2xl"></div>
 
                 <div class="flex justify-around items-center relative z-10">
                     <!-- Partner 1 -->
                     <div class="flex flex-col items-center group">
                         <div class="relative ios-btn">
-                            <span class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-pink-400 text-lg animate-sparkle">🎀</span>
+                            <span class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-amber-300 text-lg animate-sparkle">🎄</span>
                             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 shimmer-border shadow-md">
-                                <img id="p1Img" src="anh.jpg" alt="anh" class="w-full h-full rounded-full object-cover border-2 border-white">
+                                <img id="p1Img" src="anh.jpg" alt="anh" class="w-full h-full rounded-full object-cover border-2 border-[#f4cfa0]">
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="p1Name" class="font-cute font-bold text-gray-800 text-sm sm:text-base block">anh</span>
+                            <span id="p1Name" class="font-cute font-bold text-[#fff0d6] text-sm sm:text-base block">anh</span>
                         </div>
                     </div>
 
                     <!-- Center Heart -->
                     <div class="flex flex-col items-center justify-center">
-                        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-pink-400 to-rose-400 flex items-center justify-center shadow-lg text-white text-lg animate-heartbeat">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#8f2426] to-[#d98a2b] border border-amber-200/50 flex items-center justify-center shadow-lg text-white text-lg animate-heartbeat">
                             <i class="fa-solid fa-heart"></i>
                         </div>
-                        <span class="text-[10px] font-bold text-pink-500 mt-1 uppercase tracking-widest font-cute">Bên Nhau</span>
+                        <span class="text-[10px] font-bold text-[#f6c453] mt-1 uppercase tracking-widest font-cute">Bên Nhau</span>
                     </div>
 
                     <!-- Partner 2 -->
                     <div class="flex flex-col items-center group">
                         <div class="relative ios-btn">
-                            <span class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-pink-400 text-lg animate-sparkle">🎀</span>
+                            <span class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-amber-300 text-lg animate-sparkle">🎄</span>
                             <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 shimmer-border shadow-md">
-                                <img id="p2Img" src="em.jpg" alt="em pé iu" class="w-full h-full rounded-full object-cover border-2 border-white">
+                                <img id="p2Img" src="em.jpg" alt="em pé iu" class="w-full h-full rounded-full object-cover border-2 border-[#f4cfa0]">
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="p2Name" class="font-cute font-bold text-gray-800 text-sm sm:text-base block">em pé iu</span>
+                            <span id="p2Name" class="font-cute font-bold text-[#fff0d6] text-sm sm:text-base block">em pé iu</span>
                         </div>
                     </div>
                 </div>
@@ -278,31 +442,31 @@
             <!-- 1.2 All-in-One Commemorative & Special Events Countdown -->
             <section class="dream-card-inner rounded-3xl p-4 shadow-sm relative overflow-hidden">
                 <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-cute font-bold text-gray-700 text-xs flex items-center gap-1.5">
-                        <i class="fa-solid fa-calendar-days text-pink-500"></i> Sự Kiện & Ngày Lễ Sắp Tới ✨
+                    <h4 class="font-cute font-bold text-[#fff0d6] text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-calendar-days text-[#f6c453]"></i> Sự Kiện & Ngày Lễ Sắp Tới ✨
                     </h4>
-                    <span id="nextEventName" class="text-[10px] bg-pink-500 text-white font-bold px-2.5 py-0.5 rounded-full animate-pulse">Đang tải...</span>
+                    <span id="nextEventName" class="text-[10px] bg-[#7d2427] border border-amber-300/45 text-[#fff0d6] font-bold px-2.5 py-0.5 rounded-full animate-pulse">Đang tải...</span>
                 </div>
                 
-                <div class="bg-white/80 p-3 rounded-2xl border border-pink-100 shadow-inner flex items-center justify-between">
+                <div class="bg-[#2c150c]/90 p-3 rounded-2xl border border-amber-300/30 shadow-inner flex items-center justify-between">
                     <div class="flex items-center space-x-3">
-                        <div id="nextEventIcon" class="w-10 h-10 rounded-xl bg-pink-100 flex items-center justify-center text-pink-500 text-lg shadow-sm">
+                        <div id="nextEventIcon" class="w-10 h-10 rounded-xl bg-[#542917] border border-amber-300/35 flex items-center justify-center text-[#f6c453] text-lg shadow-sm">
                             <i class="fa-solid fa-gift"></i>
                         </div>
                         <div>
-                            <span id="nextEventTitle" class="block text-xs font-extrabold text-gray-800 font-cute">Sắp tới ngày đặc biệt</span>
-                            <span id="nextEventDateStr" class="text-[10px] text-gray-500 font-semibold">Đang cập nhật thời gian...</span>
+                            <span id="nextEventTitle" class="block text-xs font-extrabold text-[#fff2db] font-cute">Sắp tới ngày đặc biệt</span>
+                            <span id="nextEventDateStr" class="text-[10px] text-[#d8b48a] font-semibold">Đang cập nhật thời gian...</span>
                         </div>
                     </div>
                     <div class="text-right">
-                        <span id="nextEventCountdownNum" class="block text-lg font-extrabold text-pink-600 font-cute">0</span>
-                        <span class="text-[9px] uppercase font-bold text-pink-400">Ngày nữa</span>
+                        <span id="nextEventCountdownNum" class="block text-lg font-extrabold text-[#f6c453] font-cute">0</span>
+                        <span class="text-[9px] uppercase font-bold text-[#d8b48a]">Ngày nữa</span>
                     </div>
                 </div>
 
                 <!-- Nút mở danh sách tất cả các ngày lễ / sinh nhật -->
                 <div class="mt-2.5 text-center">
-                    <button onclick="openEventsModal()" class="text-[11px] text-pink-600 font-bold hover:underline flex items-center justify-center gap-1 mx-auto ios-btn">
+                    <button onclick="openEventsModal()" class="text-[11px] text-[#f6c453] font-bold hover:underline flex items-center justify-center gap-1 mx-auto ios-btn">
                         <i class="fa-solid fa-list-check"></i> Xem danh sách tất cả Sinh nhật & Ngày lễ <i class="fa-solid fa-chevron-right text-[9px]"></i>
                     </button>
                 </div>
@@ -311,10 +475,10 @@
             <!-- 1.5 Dây Treo 10 Ảnh Kỷ Niệm Gần Nhất -->
             <section class="dream-card-inner rounded-3xl p-4 shadow-sm relative overflow-hidden">
                 <div class="flex justify-between items-center mb-3">
-                    <h4 class="font-cute font-bold text-gray-700 text-xs flex items-center gap-1.5">
-                        <i class="fa-solid fa-images text-pink-500"></i> Dây Treo Khoảnh Khắc Đôi
+                    <h4 class="font-cute font-bold text-[#fff0d6] text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-images text-[#f6c453]"></i> Dây Treo Khoảnh Khắc Đôi
                     </h4>
-                    <button onclick="openLocketModal()" class="text-[11px] bg-pink-500 text-white font-bold px-3 py-1 rounded-full shadow-sm ios-btn flex items-center gap-1">
+                    <button onclick="openLocketModal()" class="text-[11px] bg-gradient-to-r from-[#8f2426] to-[#9e5822] border border-amber-300/45 text-[#fff4de] font-bold px-3 py-1 rounded-full shadow-sm ios-btn flex items-center gap-1">
                         <i class="fa-solid fa-camera-retro"></i> Đăng ảnh mới
                     </button>
                 </div>
@@ -324,63 +488,20 @@
                 </div>
             </section>
 
-            <!-- 2. Main Day Counter Card -->
-            <section class="dream-card-inner rounded-3xl p-5 text-center shadow-sm relative overflow-hidden">
-                <div class="flex items-center justify-center gap-1.5 text-xs font-bold text-pink-500 uppercase tracking-widest mb-1">
-                    <i class="fa-solid fa-sparkles text-amber-400"></i>
-                    <span>Been Together</span>
-                    <i class="fa-solid fa-sparkles text-amber-400"></i>
-                </div>
-
-                <div class="my-2 flex justify-center items-baseline space-x-1">
-                    <span id="totalDays" class="text-6xl sm:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-rose-500 tracking-tight font-cute">0</span>
-                    <span class="text-xl font-bold text-pink-500 font-cute">Ngày</span>
-                </div>
-
-                <div class="text-xs font-bold text-pink-700 bg-pink-100/80 rounded-2xl py-1.5 px-4 inline-block mb-3 shadow-inner">
-                    <i class="fa-solid fa-calendar-heart mr-1.5 text-pink-500"></i>
-                    <span id="detailedDateStr">0 Năm 0 Tháng 0 Ngày</span>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2 max-w-xs mx-auto">
-                    <div class="bg-white/80 p-2 rounded-2xl shadow-sm border border-white">
-                        <span id="hours" class="block text-lg font-extrabold text-pink-600 font-cute">00</span>
-                        <span class="text-[9px] uppercase font-bold text-gray-400">Giờ</span>
-                    </div>
-                    <div class="bg-white/80 p-2 rounded-2xl shadow-sm border border-white">
-                        <span id="minutes" class="block text-lg font-extrabold text-pink-600 font-cute">00</span>
-                        <span class="text-[9px] uppercase font-bold text-gray-400">Phút</span>
-                    </div>
-                    <div class="bg-white/80 p-2 rounded-2xl shadow-sm border border-white">
-                        <span id="seconds" class="block text-lg font-extrabold text-pink-600 font-cute">00</span>
-                        <span class="text-[9px] uppercase font-bold text-gray-400">Giây</span>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-pink-100/80 flex justify-between items-center text-xs text-gray-500 font-semibold">
-                    <span class="flex items-center gap-1">
-                        <i class="fa-solid fa-gift text-pink-400"></i> Ngày bắt đầu: <strong id="startDateDisplay" class="text-gray-700">01/01/2023</strong>
-                    </span>
-                    <button onclick="openSettingsModal()" class="text-pink-500 font-bold hover:underline flex items-center gap-0.5 ios-btn">
-                        Đổi <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                    </button>
-                </div>
-            </section>
-
             <!-- 3. Milestone Progress Bar Card -->
             <section class="dream-card-inner rounded-3xl p-4 shadow-sm">
                 <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-cute font-bold text-gray-700 text-xs flex items-center gap-1.5">
-                        <i class="fa-solid fa-flag-checkered text-pink-500"></i> Mốc kỷ niệm tiếp theo
+                    <h4 class="font-cute font-bold text-[#fff0d6] text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-flag-checkered text-[#f6c453]"></i> Mốc kỷ niệm tiếp theo
                     </h4>
-                    <span id="nextMilestoneTarget" class="text-[11px] font-extrabold text-purple-600 bg-purple-100 px-2.5 py-0.5 rounded-full">100 Ngày</span>
+                    <span id="nextMilestoneTarget" class="text-[11px] font-extrabold text-[#ffe7bd] bg-[#2c150c]/90 border border-amber-300/35 px-2.5 py-0.5 rounded-full">100 Ngày</span>
                 </div>
 
-                <div class="w-full bg-white/80 rounded-full h-3.5 mb-2 p-0.5 shadow-inner border border-pink-100">
-                    <div id="milestoneProgressBar" class="bg-gradient-to-r from-pink-400 via-purple-400 to-rose-400 h-2.5 rounded-full transition-all duration-700" style="width: 0%"></div>
+                <div class="w-full bg-[#2c150c]/90 rounded-full h-3.5 mb-2 p-0.5 shadow-inner border border-amber-300/25">
+                    <div id="milestoneProgressBar" class="bg-gradient-to-r from-[#9e2a2b] via-[#d98a2b] to-[#f6c453] h-2.5 rounded-full transition-all duration-700" style="width: 0%"></div>
                 </div>
 
-                <div class="flex justify-between text-[11px] text-gray-500 font-bold">
+                <div class="flex justify-between text-[11px] text-[#e2c299] font-bold">
                     <span id="milestoneCountDown">Còn 0 ngày nữa</span>
                     <span id="milestonePercent">0%</span>
                 </div>
@@ -390,22 +511,22 @@
             <section class="dream-card-inner rounded-3xl p-3.5 shadow-sm flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <div class="relative w-11 h-11">
-                        <div id="vinylDisc" class="w-full h-full rounded-full bg-gray-900 border-2 border-pink-300 p-1 flex items-center justify-center shadow-md">
-                            <div class="w-4 h-4 rounded-full bg-pink-400 border-2 border-white"></div>
+                        <div id="vinylDisc" class="w-full h-full rounded-full bg-[#241109] border-2 border-[#e0a65b] p-1 flex items-center justify-center shadow-md">
+                            <div class="w-4 h-4 rounded-full bg-[#9e2a2b] border-2 border-[#ffe7bd]"></div>
                         </div>
                         <span class="absolute -top-1 -right-1 text-xs">🎵</span>
                     </div>
                     <div>
-                        <h5 id="musicTitle" class="font-cute font-bold text-xs text-gray-800">Cùng Anh Qua Bao Đại Dương ❤️</h5>
-                        <p id="musicArtist" class="text-[10px] text-pink-500 font-semibold">Giai điệu lãng mạn Lofi Chill</p>
+                        <h5 id="musicTitle" class="font-cute font-bold text-xs text-[#fff0d6]">Cùng Anh Qua Bao Đại Dương ❤️</h5>
+                        <p id="musicArtist" class="text-[10px] text-[#e0b882] font-semibold">Giai điệu lãng mạn Lofi Chill</p>
                     </div>
                 </div>
 
                 <div class="flex items-center space-x-2">
-                    <button onclick="toggleMusic()" id="musicBtn" class="w-9 h-9 rounded-full bg-pink-400 text-white flex items-center justify-center shadow-md ios-btn">
+                    <button onclick="toggleMusic()" id="musicBtn" class="w-9 h-9 rounded-full bg-gradient-to-tr from-[#8f2426] to-[#b86b28] border border-amber-300/40 text-[#fff4de] flex items-center justify-center shadow-md ios-btn">
                         <i class="fa-solid fa-play text-xs" id="musicIcon"></i>
                     </button>
-                    <button onclick="nextMusic()" class="w-8 h-8 rounded-full bg-white/80 text-pink-500 flex items-center justify-center shadow-sm ios-btn">
+                    <button onclick="nextMusic()" class="w-8 h-8 rounded-full bg-[#2c150c]/90 border border-amber-300/35 text-[#ffe7bd] flex items-center justify-center shadow-sm ios-btn">
                         <i class="fa-solid fa-forward-step text-xs"></i>
                     </button>
                 </div>
@@ -414,20 +535,20 @@
             <!-- 5. Love Note & Daily Romantic Quotes -->
             <section class="dream-card-inner rounded-3xl p-4 shadow-sm relative">
                 <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-cute font-bold text-gray-700 text-xs flex items-center gap-1.5">
-                        <i class="fa-solid fa-quote-left text-pink-400"></i> Hộp Thơ Tình Yêu
+                    <h4 class="font-cute font-bold text-[#fff0d6] text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-quote-left text-[#f6c453]"></i> Hộp Thơ Tình Yêu
                     </h4>
                     <div class="flex items-center space-x-1">
-                        <button onclick="randomQuote()" class="text-[10px] bg-purple-100 text-purple-600 hover:bg-purple-200 font-bold px-2 py-1 rounded-xl ios-btn">
+                        <button onclick="randomQuote()" class="text-[10px] bg-[#2c150c]/90 border border-amber-300/35 text-[#ffe7bd] hover:bg-[#422013] font-bold px-2 py-1 rounded-xl ios-btn">
                             <i class="fa-solid fa-dice mr-1"></i> Đổi câu
                         </button>
-                        <button onclick="saveLoveNote()" class="text-[10px] bg-pink-500 text-white font-bold px-2.5 py-1 rounded-xl shadow-sm ios-btn">
+                        <button onclick="saveLoveNote()" class="text-[10px] bg-gradient-to-r from-[#8f2426] to-[#9e5822] text-[#fff4de] font-bold px-2.5 py-1 rounded-xl shadow-sm ios-btn">
                             Lưu
                         </button>
                     </div>
                 </div>
-                <textarea id="loveNote" rows="2" class="w-full bg-white/70 rounded-2xl p-3 text-sm text-gray-700 font-handwrite text-base focus:outline-none focus:ring-2 focus:ring-pink-300 resize-none border border-white" placeholder="Viết những câu ngọt ngào dành riêng cho người ấy..."></textarea>
-                <p id="saveNoteToast" class="text-[10px] text-emerald-600 font-extrabold mt-1 hidden text-right"><i class="fa-solid fa-check-circle"></i> Đã lưu kỷ niệm!</p>
+                <textarea id="loveNote" rows="2" class="w-full bg-[#2c150c]/85 rounded-2xl p-3 text-sm text-[#fff3de] font-handwrite text-base focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none border border-amber-300/30" placeholder="Viết những câu ngọt ngào dành riêng cho người ấy..."></textarea>
+                <p id="saveNoteToast" class="text-[10px] text-emerald-300 font-extrabold mt-1 hidden text-right"><i class="fa-solid fa-check-circle"></i> Đã lưu kỷ niệm!</p>
             </section>
 
         </main>
@@ -436,22 +557,22 @@
             <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
         </audio>
 
-        <footer class="text-center pt-3 text-[11px] text-pink-600/80 font-bold font-cute">
-            Forever & Always <i class="fa-solid fa-heart text-pink-500 animate-heartbeat"></i> Handcrafted with Love
+        <footer class="text-center pt-3 text-[11px] text-[#e8cba4] font-bold font-cute">
+            Forever & Always <i class="fa-solid fa-heart text-rose-400 animate-heartbeat"></i> Handcrafted with Love
         </footer>
     </div>
 
     <!-- MODAL: Danh sách tất cả các ngày lễ, ngày phụ nữ, sinh nhật -->
-    <div id="eventsModal" class="fixed inset-0 bg-black/40 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div id="eventsModal" class="fixed inset-0 bg-black/55 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="dream-card rounded-[36px] p-5 w-full max-w-sm shadow-2xl relative bg-white/95 max-h-[85vh] flex flex-col">
             <div class="flex justify-between items-center mb-3">
                 <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-pink-500">
+                    <div class="w-8 h-8 rounded-full bg-amber-900/60 border border-amber-300/40 flex items-center justify-center text-amber-300">
                         <i class="fa-solid fa-calendar-star"></i>
                     </div>
-                    <h3 class="font-cute font-bold text-sm text-gray-800">Tất Cả Ngày Lễ & Sinh Nhật 🌸</h3>
+                    <h3 class="font-cute font-bold text-sm text-[#fff0d6]">Tất Cả Ngày Lễ & Sinh Nhật 🎄</h3>
                 </div>
-                <button onclick="closeEventsModal()" class="text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                <button onclick="closeEventsModal()" class="text-amber-200 hover:text-white w-8 h-8 rounded-full bg-[#2c150c] border border-amber-300/30 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
@@ -462,35 +583,35 @@
     </div>
 
     <!-- MODAL: Đăng & Quản Lý Khoảnh Khắc Đôi -->
-    <div id="locketModal" class="fixed inset-0 bg-black/40 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div id="locketModal" class="fixed inset-0 bg-black/55 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="dream-card rounded-[36px] p-5 w-full max-w-sm shadow-2xl relative bg-white/95 max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center mb-3">
                 <div class="flex items-center space-x-2">
-                    <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-pink-500">
+                    <div class="w-8 h-8 rounded-full bg-amber-900/60 border border-amber-300/40 flex items-center justify-center text-amber-300">
                         <i class="fa-solid fa-camera-polaroid"></i>
                     </div>
-                    <h3 class="font-cute font-bold text-sm text-gray-800">Nhật Ký Khoảnh Khắc Đôi 📸</h3>
+                    <h3 class="font-cute font-bold text-sm text-[#fff0d6]">Nhật Ký Khoảnh Khắc Đôi 📸</h3>
                 </div>
-                <button onclick="closeLocketModal()" class="text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+                <button onclick="closeLocketModal()" class="text-amber-200 hover:text-white w-8 h-8 rounded-full bg-[#2c150c] border border-amber-300/30 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
 
-            <div class="bg-pink-50/70 p-3 rounded-2xl border border-pink-200 mb-3">
+            <div class="bg-[#2c150c]/85 p-3 rounded-2xl border border-amber-300/35 mb-3">
                 <div class="flex items-center space-x-3 mb-2">
-                    <div id="locketPreviewBox" onclick="document.getElementById('locketImageInput').click()" class="w-16 h-16 rounded-2xl bg-white border-2 border-dashed border-pink-300 flex flex-col items-center justify-center cursor-pointer overflow-hidden shadow-sm relative group shrink-0">
-                        <img id="locketImgPreview" src="" alt="" class="w-full h-full object-contain bg-black/5 hidden">
-                        <div id="locketUploadPlaceholder" class="flex flex-col items-center text-pink-400">
+                    <div id="locketPreviewBox" onclick="document.getElementById('locketImageInput').click()" class="w-16 h-16 rounded-2xl bg-[#3c1e12] border-2 border-dashed border-amber-300/50 flex flex-col items-center justify-center cursor-pointer overflow-hidden shadow-sm relative group shrink-0">
+                        <img id="locketImgPreview" src="" alt="" class="w-full h-full object-contain bg-black/20 hidden">
+                        <div id="locketUploadPlaceholder" class="flex flex-col items-center text-amber-300">
                             <i class="fa-solid fa-camera text-lg"></i>
                             <span class="text-[9px] font-bold mt-0.5">Chọn ảnh</span>
                         </div>
                     </div>
                     <div class="flex-1">
-                        <textarea id="locketCaptionInput" rows="2" class="w-full bg-white rounded-xl p-2 text-xs text-gray-700 border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-300 resize-none font-handwrite text-sm" placeholder="Viết caption cho bức ảnh này... 💕"></textarea>
+                        <textarea id="locketCaptionInput" rows="2" class="w-full bg-[#3c1e12] rounded-xl p-2 text-xs text-[#fff3de] border border-amber-300/30 focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none font-handwrite text-sm" placeholder="Viết caption cho bức ảnh này... 💕"></textarea>
                     </div>
                 </div>
                 <input type="file" id="locketImageInput" class="hidden" accept="image/*" onchange="previewLocketImage(event)">
-                <button onclick="postLocketMoment()" class="w-full bg-gradient-to-r from-pink-400 to-rose-400 text-white font-bold py-2 rounded-xl shadow-md hover:opacity-95 ios-btn font-cute text-xs flex items-center justify-center gap-1.5">
+                <button onclick="postLocketMoment()" class="w-full bg-gradient-to-r from-[#8f2426] to-[#9e5822] border border-amber-300/40 text-[#fff4de] font-bold py-2 rounded-xl shadow-md hover:opacity-95 ios-btn font-cute text-xs flex items-center justify-center gap-1.5">
                     <i class="fa-solid fa-paper-plane"></i> Đăng Khoảnh Khắc ✨
                 </button>
             </div>
@@ -500,33 +621,33 @@
     </div>
 
     <!-- MODAL 1: Settings & Date Selection -->
-    <div id="settingsModal" class="fixed inset-0 bg-black/30 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div id="settingsModal" class="fixed inset-0 bg-black/55 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="dream-card rounded-3xl p-6 w-full max-w-sm shadow-2xl relative bg-white/90">
-            <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center">
+            <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-amber-200 hover:text-white w-8 h-8 rounded-full flex items-center justify-center">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <h3 class="font-cute font-bold text-base text-gray-800 mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-heart-circle-bolt text-pink-500"></i> Cài Đặt Ngày Yêu
+            <h3 class="font-cute font-bold text-base text-[#fff0d6] mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-heart-circle-bolt text-amber-300"></i> Cài Đặt Ngày Yêu
             </h3>
 
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-gray-600 mb-1">Ngày bắt đầu yêu</label>
-                    <input type="datetime-local" id="startDateInput" class="w-full bg-pink-50/50 rounded-2xl p-3 text-sm text-gray-700 border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                    <label class="block text-xs font-bold text-[#e8cba4] mb-1">Ngày bắt đầu yêu</label>
+                    <input type="datetime-local" id="startDateInput" class="w-full bg-[#2c150c]/90 rounded-2xl p-3 text-sm text-[#fff3de] border border-amber-300/35 focus:outline-none focus:ring-2 focus:ring-amber-400">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-xs font-bold text-gray-600 mb-1">Nickname Bạn</label>
-                        <input type="text" id="p1NameInput" class="w-full bg-pink-50/50 rounded-2xl p-2.5 text-sm text-gray-700 border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400" placeholder="anh">
+                        <label class="block text-xs font-bold text-[#e8cba4] mb-1">Nickname Bạn</label>
+                        <input type="text" id="p1NameInput" class="w-full bg-[#2c150c]/90 rounded-2xl p-2.5 text-sm text-[#fff3de] border border-amber-300/35 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="anh">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-gray-600 mb-1">Nickname Người Ấy</label>
-                        <input type="text" id="p2NameInput" class="w-full bg-pink-50/50 rounded-2xl p-2.5 text-sm text-gray-700 border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400" placeholder="em pé iu">
+                        <label class="block text-xs font-bold text-[#e8cba4] mb-1">Nickname Người Ấy</label>
+                        <input type="text" id="p2NameInput" class="w-full bg-[#2c150c]/90 rounded-2xl p-2.5 text-sm text-[#fff3de] border border-amber-300/35 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="em pé iu">
                     </div>
                 </div>
 
-                <button onclick="saveSettings()" class="w-full bg-gradient-to-r from-pink-400 to-rose-400 text-white font-bold py-3 rounded-2xl shadow-md hover:opacity-95 ios-btn mt-2 font-cute text-sm">
+                <button onclick="saveSettings()" class="w-full bg-gradient-to-r from-[#8f2426] to-[#9e5822] border border-amber-300/40 text-[#fff4de] font-bold py-3 rounded-2xl shadow-md hover:opacity-95 ios-btn mt-2 font-cute text-sm">
                     Lưu Thay Đổi ✨
                 </button>
             </div>
@@ -534,39 +655,43 @@
     </div>
 
     <!-- MODAL 2: Theme Modal -->
-    <div id="themeModal" class="fixed inset-0 bg-black/30 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div id="themeModal" class="fixed inset-0 bg-black/55 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="dream-card rounded-3xl p-6 w-full max-w-sm shadow-2xl relative bg-white/90">
-            <button onclick="closeThemeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 w-8 h-8 rounded-full flex items-center justify-center">
+            <button onclick="closeThemeModal()" class="absolute top-4 right-4 text-amber-200 hover:text-white w-8 h-8 rounded-full flex items-center justify-center">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <h3 class="font-cute font-bold text-base text-gray-800 mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-palette text-pink-500"></i> Tông Màu Thơ Mộng
+            <h3 class="font-cute font-bold text-base text-[#fff0d6] mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-palette text-amber-300"></i> Tông Màu Thơ Mộng
             </h3>
 
             <div class="grid grid-cols-2 gap-3">
+                <button onclick="setTheme('theme-christmas-wood')" class="col-span-2 p-3 rounded-2xl bg-gradient-to-r from-[#3a1d11] via-[#623520] to-[#7d2427] border-2 border-amber-300 flex items-center gap-2.5 ios-btn text-[#fff0d6]">
+                    <span class="w-6 h-6 rounded-full bg-[#f6c453] border border-amber-100 shadow"></span>
+                    <span class="text-xs font-bold">Christmas Wood (Mặc định)</span>
+                </button>
                 <button onclick="setTheme('theme-pink-cloud')" class="p-3 rounded-2xl bg-gradient-to-br from-pink-100 to-cyan-100 border-2 border-pink-300 flex items-center gap-2.5 ios-btn">
                     <span class="w-6 h-6 rounded-full bg-pink-300 border border-white shadow"></span>
-                    <span class="text-xs font-bold text-gray-700">Pink Cloud</span>
+                    <span class="text-xs font-bold text-gray-800">Pink Cloud</span>
                 </button>
                 <button onclick="setTheme('theme-lavender-dream')" class="p-3 rounded-2xl bg-gradient-to-br from-purple-100 to-blue-100 border-2 border-purple-300 flex items-center gap-2.5 ios-btn">
                     <span class="w-6 h-6 rounded-full bg-purple-300 border border-white shadow"></span>
-                    <span class="text-xs font-bold text-gray-700">Lavender</span>
+                    <span class="text-xs font-bold text-gray-800">Lavender</span>
                 </button>
                 <button onclick="setTheme('theme-peach-blossom')" class="p-3 rounded-2xl bg-gradient-to-br from-rose-100 to-pink-200 border-2 border-rose-300 flex items-center gap-2.5 ios-btn">
                     <span class="w-6 h-6 rounded-full bg-rose-300 border border-white shadow"></span>
-                    <span class="text-xs font-bold text-gray-700">Peach Rose</span>
+                    <span class="text-xs font-bold text-gray-800">Peach Rose</span>
                 </button>
                 <button onclick="setTheme('theme-mint-icecream')" class="p-3 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 border-2 border-emerald-300 flex items-center gap-2.5 ios-btn">
                     <span class="w-6 h-6 rounded-full bg-emerald-300 border border-white shadow"></span>
-                    <span class="text-xs font-bold text-gray-700">Mint Sweet</span>
+                    <span class="text-xs font-bold text-gray-800">Mint Sweet</span>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-white/90 border border-pink-200 text-pink-600 text-xs font-bold px-5 py-2.5 rounded-full shadow-xl backdrop-blur-md z-50 flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none" style="top: max(20px, calc(env(safe-area-inset-top, 0px) + 20px));">
-        <i class="fa-solid fa-sparkles text-amber-400" id="toastIcon"></i>
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-[#341a0f]/95 border border-amber-300/50 text-[#ffe8bd] text-xs font-bold px-5 py-2.5 rounded-full shadow-xl backdrop-blur-md z-50 flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none" style="top: max(20px, calc(env(safe-area-inset-top, 0px) + 20px));">
+        <i class="fa-solid fa-sparkles text-amber-300" id="toastIcon"></i>
         <span id="toastMsg">Thông báo</span>
     </div>
 
@@ -601,13 +726,13 @@
             p1Img: 'anh.jpg',
             p2Img: 'em.jpg',
             loveNote: localStorage.getItem('ld_loveNote') || 'Cảm ơn bé yêu vì đã đến bên anh, làm thế giới của anh lúc nào cũng ngọt ngào như kẹo bông! 🌸✨',
-            theme: localStorage.getItem('ld_theme') || 'theme-pink-cloud',
+            theme: 'theme-christmas-wood',
             locketPosts: []
         };
 
         const keyMilestones = [100, 200, 365, 500, 700, 1000, 1500, 2000, 3000];
         const romanticQuotes = [
-            "Cảm ơn bé yêu vì đã đến bên anh, làm thế giới của anh ngọt ngào như kẹo bông! 🌸✨",
+            "Cảm ơn bé yêu vì đã đến bên anh, làm thế giới của anh lúc nào cũng ngọt ngào như kẹo bông! 🌸✨",
             "Trên đời có hàng vạn nụ cười, nhưng nụ cười của em là xinh đẹp nhất! 💖",
             "Mỗi ngày trôi qua bên em đều là một ngày nắng đẹp rực rỡ ☀️💕",
             "Chỉ cần nắm tay em, đi đâu cũng thành chốn bình yên 🐾🌷",
@@ -643,7 +768,7 @@
             renderLocketFeed();
             updateRopePhotos();
 
-            // Chỉ lắng nghe nền từ Firebase cho dữ liệu động (ghi chú, ngày bắt đầu, theme, ảnh locket)
+            // Chỉ lắng nghe nền từ Firebase cho dữ liệu động (ghi chú, ngày bắt đầu, ảnh locket)
             db.ref('loveDiary').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
@@ -654,11 +779,6 @@
                     if (data.loveNote) {
                         appState.loveNote = data.loveNote;
                         localStorage.setItem('ld_loveNote', data.loveNote);
-                    }
-                    if (data.theme) {
-                        appState.theme = data.theme;
-                        localStorage.setItem('ld_theme', data.theme);
-                        setTheme(appState.theme, false);
                     }
                     appState.locketPosts = data.locketPosts ? Object.values(data.locketPosts) : [];
 
@@ -673,7 +793,7 @@
         function loadSavedDataToUI() {
             document.getElementById('p1Name').innerText = appState.p1Name;
             document.getElementById('p2Name').innerText = appState.p2Name;
-            document.getElementById('headerTitle').innerText = `${appState.p2Name} ❤️`;
+            document.getElementById('headerTitle').innerHTML = `<span>Thành</span><span class="animate-header-heart text-rose-400">❤️</span><span>Nhi</span>`;
             document.getElementById('p1Img').src = 'anh.jpg';
             document.getElementById('p2Img').src = 'em.jpg';
             document.getElementById('loveNote').value = appState.loveNote;
@@ -760,18 +880,18 @@
 
             const listContainer = document.getElementById('eventsListContainer');
             listContainer.innerHTML = calculatedEvents.map(ev => `
-                <div class="bg-white p-3 rounded-2xl shadow-sm border border-pink-100 flex items-center justify-between">
+                <div class="bg-[#2c150c]/90 p-3 rounded-2xl shadow-sm border border-amber-300/30 flex items-center justify-between">
                     <div class="flex items-center space-x-3">
-                        <div class="w-9 h-9 rounded-xl bg-pink-100 flex items-center justify-center text-pink-500 text-base shadow-sm">
+                        <div class="w-9 h-9 rounded-xl bg-[#542917] border border-amber-300/35 flex items-center justify-center text-[#f6c453] text-base shadow-sm">
                             <i class="fa-solid ${ev.icon}"></i>
                         </div>
                         <div>
-                            <span class="block text-xs font-extrabold text-gray-800 font-cute">${ev.name}</span>
-                            <span class="text-[10px] text-gray-500">${ev.desc}</span>
+                            <span class="block text-xs font-extrabold text-[#fff2db] font-cute">${ev.name}</span>
+                            <span class="text-[10px] text-[#d8b48a]">${ev.desc}</span>
                         </div>
                     </div>
-                    <div class="text-right shrink-0 bg-pink-50 px-2.5 py-1 rounded-xl border border-pink-100">
-                        <span class="block text-xs font-extrabold text-pink-600 font-cute">Còn ${ev.diffDays} ngày</span>
+                    <div class="text-right shrink-0 bg-[#462213] px-2.5 py-1 rounded-xl border border-amber-300/30">
+                        <span class="block text-xs font-extrabold text-[#f6c453] font-cute">Còn ${ev.diffDays} ngày</span>
                     </div>
                 </div>
             `).join('');
@@ -865,8 +985,8 @@
 
             if (posts.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-6 text-gray-400 text-xs font-semibold">
-                        <i class="fa-solid fa-camera-rotate text-2xl mb-1 text-pink-300"></i>
+                    <div class="text-center py-6 text-[#d8b48a] text-xs font-semibold">
+                        <i class="fa-solid fa-camera-rotate text-2xl mb-1 text-amber-300"></i>
                         <p>Chưa có khoảnh khắc nào.<br>Hãy đăng ảnh đầu tiên nhé!</p>
                     </div>
                 `;
@@ -874,17 +994,17 @@
             }
 
             container.innerHTML = posts.map(post => `
-                <div class="bg-white rounded-2xl p-3 shadow-sm border border-pink-100 relative group">
-                    <button onclick="deleteLocketPost(${post.id})" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-gray-100 text-gray-400 hover:text-red-500 flex items-center justify-center text-xs transition-colors z-10">
+                <div class="bg-[#2c150c]/90 rounded-2xl p-3 shadow-sm border border-amber-300/30 relative group">
+                    <button onclick="deleteLocketPost(${post.id})" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-[#462213] text-amber-200 hover:text-rose-400 flex items-center justify-center text-xs transition-colors z-10">
                         <i class="fa-solid fa-trash"></i>
                     </button>
-                    <div class="rounded-xl overflow-hidden mb-2 bg-pink-50/30 flex items-center justify-center">
+                    <div class="rounded-xl overflow-hidden mb-2 bg-black/25 flex items-center justify-center">
                         <img src="${post.img}" alt="Moment photo" class="w-full max-h-72 object-contain">
                     </div>
-                    <p class="font-handwrite text-gray-800 text-base mb-1 px-1">${post.caption}</p>
-                    <div class="flex justify-between items-center text-[10px] text-gray-400 px-1 pt-1 border-t border-gray-50">
+                    <p class="font-handwrite text-[#fff2db] text-base mb-1 px-1">${post.caption}</p>
+                    <div class="flex justify-between items-center text-[10px] text-[#d8b48a] px-1 pt-1 border-t border-amber-300/20">
                         <span><i class="fa-regular fa-clock mr-1"></i>${post.time}</span>
-                        <button onclick="likeLocketPost(${post.id}, ${post.hearts || 0})" class="text-pink-500 font-bold flex items-center gap-1 ios-btn">
+                        <button onclick="likeLocketPost(${post.id}, ${post.hearts || 0})" class="text-[#f6c453] font-bold flex items-center gap-1 ios-btn">
                             <i class="fa-solid fa-heart text-xs"></i> <span>${post.hearts || 0}</span> Thả tim
                         </button>
                     </div>
@@ -911,8 +1031,8 @@
 
             if (latestPosts.length === 0) {
                 container.innerHTML = `
-                    <div class="w-full text-center py-4 text-gray-400 text-xs font-semibold">
-                        <i class="fa-regular fa-image text-xl mb-1 text-pink-300"></i>
+                    <div class="w-full text-center py-4 text-[#e2c299] text-xs font-semibold">
+                        <i class="fa-regular fa-image text-xl mb-1 text-[#f6c453]"></i>
                         <p>Chưa có ảnh trên dây. Nhấn "Đăng ảnh mới" nhé! ✨</p>
                     </div>
                 `;
@@ -920,13 +1040,13 @@
             }
 
             container.innerHTML = latestPosts.map(post => `
-                <div onclick="openLocketModal()" class="shrink-0 w-24 bg-white p-1.5 pb-2 rounded-lg shadow-md border border-pink-100 cursor-pointer ios-btn relative transform hover:-translate-y-1 transition-transform">
-                    <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-3 h-4 bg-amber-200 border border-amber-300 rounded-sm z-10 shadow-sm"></div>
-                    <div class="w-full h-20 bg-gray-50 rounded overflow-hidden flex items-center justify-center mb-1">
+                <div onclick="openLocketModal()" class="shrink-0 w-24 bg-[#2c150c]/95 p-1.5 pb-2 rounded-lg shadow-md border border-amber-300/35 cursor-pointer ios-btn relative transform hover:-translate-y-1 transition-transform">
+                    <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-3 h-4 bg-[#f6c453] border border-amber-600 rounded-sm z-10 shadow-sm"></div>
+                    <div class="w-full h-20 bg-black/30 rounded overflow-hidden flex items-center justify-center mb-1">
                         <img src="${post.img}" alt="Trev Photo" class="w-full h-full object-contain">
                     </div>
-                    <p class="text-[9px] text-gray-600 font-handwrite truncate text-center">${post.caption}</p>
-                    <div class="text-[8px] text-pink-500 font-bold text-center mt-0.5"><i class="fa-solid fa-heart"></i> ${post.hearts || 0}</div>
+                    <p class="text-[9px] text-[#fff2db] font-handwrite truncate text-center">${post.caption}</p>
+                    <div class="text-[8px] text-[#f6c453] font-bold text-center mt-0.5"><i class="fa-solid fa-heart"></i> ${post.hearts || 0}</div>
                 </div>
             `).join('');
         }
@@ -965,10 +1085,10 @@
             if (notify) db.ref('loveDiary').update({ theme: themeClass });
 
             const body = document.getElementById('appBody');
-            body.className = `${themeClass} min-h-screen text-gray-800 transition-all duration-700 relative flex justify-center items-center p-0 sm:p-4`;
+            body.className = `${themeClass} min-h-screen transition-all duration-700 relative flex justify-center items-center p-0 sm:p-4`;
 
             closeThemeModal();
-            if (notify) showToast('Đã lưu theme mới! 🌸');
+            if (notify) showToast('Đã lưu theme mới! 🎄');
         }
 
         // --- Love Notes & Quotes ---
@@ -1030,7 +1150,7 @@
         // --- Particles ---
         function initFallingParticles() {
             const container = document.getElementById('particlesContainer');
-            const particleIcons = ['🌸', '💖', '✨', '💕', '🎀', '⭐', '💗'];
+            const particleIcons = ['❄️', '🎄', '✨', '🕯️', '🎀', '⭐', '🤎'];
 
             setInterval(() => {
                 const particle = document.createElement('div');
