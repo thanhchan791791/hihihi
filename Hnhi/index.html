@@ -389,7 +389,7 @@
 
                 <div class="mt-4 pt-3 border-t border-amber-300/25 flex justify-between items-center text-xs text-[#ebd2b0] font-semibold">
                     <span class="flex items-center gap-1">
-                        <i class="fa-solid fa-gift text-[#f6c453]"></i> Ngày bắt đầu: <strong id="startDateDisplay" class="text-[#fff0d4]">01/01/2023</strong>
+                        <i class="fa-solid fa-gift text-[#f6c453]"></i> Ngày bắt đầu: <strong id="startDateDisplay" class="text-[#fff0d4]">20/12/2026</strong>
                     </span>
                     <button onclick="openSettingsModal()" class="text-[#f6c453] font-bold hover:underline flex items-center gap-0.5 ios-btn">
                         Đổi <i class="fa-solid fa-chevron-right text-[10px]"></i>
@@ -412,7 +412,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="p1Name" class="font-cute font-bold text-[#fff0d6] text-sm sm:text-base block">anh</span>
+                            <span id="p1Name" class="font-cute font-bold text-[#fff0d6] text-sm sm:text-base block">Thành</span>
                         </div>
                     </div>
 
@@ -433,7 +433,7 @@
                             </div>
                         </div>
                         <div class="mt-2 text-center">
-                            <span id="p2Name" class="font-cute font-bold text-[#fff0d6] text-sm sm:text-base block">em pé iu</span>
+                            <span id="p2Name" class="font-cute font-bold text-[#fff0d6] text-sm sm:text-base block">Nhi</span>
                         </div>
                     </div>
                 </div>
@@ -639,11 +639,11 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-bold text-[#e8cba4] mb-1">Nickname Bạn</label>
-                        <input type="text" id="p1NameInput" class="w-full bg-[#2c150c]/90 rounded-2xl p-2.5 text-sm text-[#fff3de] border border-amber-300/35 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="anh">
+                        <input type="text" id="p1NameInput" class="w-full bg-[#2c150c]/90 rounded-2xl p-2.5 text-sm text-[#fff3de] border border-amber-300/35 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="Thành">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-[#e8cba4] mb-1">Nickname Người Ấy</label>
-                        <input type="text" id="p2NameInput" class="w-full bg-[#2c150c]/90 rounded-2xl p-2.5 text-sm text-[#fff3de] border border-amber-300/35 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="em pé iu">
+                        <input type="text" id="p2NameInput" class="w-full bg-[#2c150c]/90 rounded-2xl p-2.5 text-sm text-[#fff3de] border border-amber-300/35 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="Nhi">
                     </div>
                 </div>
 
@@ -717,16 +717,25 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        // --- Default App State (Load cực nhanh, không chờ database) ---
-        const DEFAULT_START_DATE = new Date(Date.now() - (520 * 24 * 60 * 60 * 1000)).toISOString().slice(0, 16);
-        let appState = {
-            startDate: localStorage.getItem('ld_startDate') || DEFAULT_START_DATE,
-            p1Name: 'anh',
-            p2Name: 'em pé iu',
+        // --- Thông tin cố định lưu thẳng trên HTML (load lên hiện ngay, không đợi) ---
+        const STATIC_LOVE_CONFIG = {
+            startDate: '2026-12-20T00:00',
+            p1Name: 'Thành',
+            p2Name: 'Nhi',
             p1Img: 'anh.jpg',
             p2Img: 'em.jpg',
-            loveNote: localStorage.getItem('ld_loveNote') || 'Cảm ơn bé yêu vì đã đến bên anh, làm thế giới của anh lúc nào cũng ngọt ngào như kẹo bông! 🌸✨',
-            theme: 'theme-christmas-wood',
+            loveNote: 'Cảm ơn Nhi vì đã đến bên Thành, làm mùa Giáng Sinh năm nay ấm áp nhất! 🎄❤️',
+            theme: 'theme-christmas-wood'
+        };
+
+        let appState = {
+            startDate: STATIC_LOVE_CONFIG.startDate,
+            p1Name: STATIC_LOVE_CONFIG.p1Name,
+            p2Name: STATIC_LOVE_CONFIG.p2Name,
+            p1Img: STATIC_LOVE_CONFIG.p1Img,
+            p2Img: STATIC_LOVE_CONFIG.p2Img,
+            loveNote: STATIC_LOVE_CONFIG.loveNote,
+            theme: STATIC_LOVE_CONFIG.theme,
             locketPosts: []
         };
 
@@ -759,7 +768,7 @@
         let isPlaying = false;
         let currentTempLocketImage = '';
 
-        // --- Khởi chạy ngay lập tức từ dữ liệu cục bộ, không đợi Firebase ---
+        // --- Khởi chạy ngay lập tức từ dữ liệu ghim cứng trên HTML ---
         window.addEventListener('DOMContentLoaded', () => {
             initFallingParticles();
             loadSavedDataToUI();
@@ -768,34 +777,21 @@
             renderLocketFeed();
             updateRopePhotos();
 
-            // Chỉ lắng nghe nền từ Firebase cho dữ liệu động (ghi chú, ngày bắt đầu, ảnh locket)
-            db.ref('loveDiary').on('value', (snapshot) => {
-                const data = snapshot.val();
-                if (data) {
-                    if (data.startDate) {
-                        appState.startDate = data.startDate;
-                        localStorage.setItem('ld_startDate', data.startDate);
-                    }
-                    if (data.loveNote) {
-                        appState.loveNote = data.loveNote;
-                        localStorage.setItem('ld_loveNote', data.loveNote);
-                    }
-                    appState.locketPosts = data.locketPosts ? Object.values(data.locketPosts) : [];
-
-                    // Giữ cố định tên & ảnh đại diện từ file nội bộ anh.jpg và em.jpg
-                    loadSavedDataToUI();
-                    renderLocketFeed();
-                    updateRopePhotos();
-                }
+            // Chỉ đồng bộ ảnh khoảnh khắc (locketPosts) từ Firebase, giữ nguyên tên/ngày/lời nhắn cố định trên HTML
+            db.ref('loveDiary/locketPosts').on('value', (snapshot) => {
+                const postsVal = snapshot.val();
+                appState.locketPosts = postsVal ? Object.values(postsVal) : [];
+                renderLocketFeed();
+                updateRopePhotos();
             });
         });
 
         function loadSavedDataToUI() {
             document.getElementById('p1Name').innerText = appState.p1Name;
             document.getElementById('p2Name').innerText = appState.p2Name;
-            document.getElementById('headerTitle').innerHTML = `<span>Thành</span><span class="animate-header-heart text-rose-400">❤️</span><span>Nhi</span>`;
-            document.getElementById('p1Img').src = 'anh.jpg';
-            document.getElementById('p2Img').src = 'em.jpg';
+            document.getElementById('headerTitle').innerHTML = `<span>${appState.p1Name}</span><span class="animate-header-heart text-rose-400">❤️</span><span>${appState.p2Name}</span>`;
+            document.getElementById('p1Img').src = STATIC_LOVE_CONFIG.p1Img;
+            document.getElementById('p2Img').src = STATIC_LOVE_CONFIG.p2Img;
             document.getElementById('loveNote').value = appState.loveNote;
             document.getElementById('startDateInput').value = appState.startDate;
             document.getElementById('p1NameInput').value = appState.p1Name;
@@ -1057,23 +1053,17 @@
 
         function saveSettings() {
             const dateVal = document.getElementById('startDateInput').value;
-            const p1Val = document.getElementById('p1NameInput').value.trim() || 'anh';
-            const p2Val = document.getElementById('p2NameInput').value.trim() || 'em pé iu';
+            const p1Val = document.getElementById('p1NameInput').value.trim() || STATIC_LOVE_CONFIG.p1Name;
+            const p2Val = document.getElementById('p2NameInput').value.trim() || STATIC_LOVE_CONFIG.p2Name;
 
             appState.p1Name = p1Val;
             appState.p2Name = p2Val;
-            const updates = { p1Name: p1Val, p2Name: p2Val };
-            if (dateVal) {
-                appState.startDate = dateVal;
-                localStorage.setItem('ld_startDate', dateVal);
-                updates.startDate = dateVal;
-            }
+            if (dateVal) appState.startDate = dateVal;
 
             loadSavedDataToUI();
+            updateCounter();
             closeSettingsModal();
-            db.ref('loveDiary').update(updates).then(() => {
-                showToast('Đã lưu thông tin! 💕');
-            });
+            showToast('Đã cập nhật tạm thời trong phiên! 💕');
         }
 
         function openThemeModal() { document.getElementById('themeModal').classList.remove('hidden'); }
@@ -1081,26 +1071,20 @@
 
         function setTheme(themeClass, notify = true) {
             appState.theme = themeClass;
-            localStorage.setItem('ld_theme', themeClass);
-            if (notify) db.ref('loveDiary').update({ theme: themeClass });
-
             const body = document.getElementById('appBody');
             body.className = `${themeClass} min-h-screen transition-all duration-700 relative flex justify-center items-center p-0 sm:p-4`;
 
             closeThemeModal();
-            if (notify) showToast('Đã lưu theme mới! 🎄');
+            if (notify) showToast('Đã đổi theme mới! 🎄');
         }
 
         // --- Love Notes & Quotes ---
         function saveLoveNote() {
             const note = document.getElementById('loveNote').value;
             appState.loveNote = note;
-            localStorage.setItem('ld_loveNote', note);
-            db.ref('loveDiary').update({ loveNote: note }).then(() => {
-                const toast = document.getElementById('saveNoteToast');
-                toast.classList.remove('hidden');
-                setTimeout(() => toast.classList.add('hidden'), 2500);
-            });
+            const toast = document.getElementById('saveNoteToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2500);
         }
 
         function randomQuote() {
